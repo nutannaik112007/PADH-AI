@@ -1,0 +1,6 @@
+{
+  "name": "PadhAI",
+  "description": "All-in-One UPSC & Odisha Competitive Exam Preparation App with AI Tutor, Syllabus Tracker, NCERT Library, Test Series, Flashcards, and Smart Planner.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

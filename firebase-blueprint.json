@@ -1,0 +1,200 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Learner profile, language, exam targets, streaks, XP, and daily habits",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "Student name" },
+        "targetExam": { "type": "string", "description": "Primary target exam ID" },
+        "targetYear": { "type": "integer", "description": "Target exam year" },
+        "dailyHours": { "type": "integer", "description": "Planned daily study hours" },
+        "selectedLanguage": { "type": "string", "enum": ["EN", "HI", "OR", "HINGLISH"] },
+        "darkMode": { "type": "boolean", "description": "Theme preference" },
+        "selectedExams": { "type": "array", "description": "Selected exam IDs" },
+        "streakDays": { "type": "integer", "description": "Consecutive study days" },
+        "xp": { "type": "integer", "description": "Total earned XP" },
+        "dailyStudyMinutes": { "type": "integer", "description": "Minutes studied today" },
+        "dailyTargetMinutes": { "type": "integer", "description": "Daily target minutes" },
+        "badges": { "type": "array", "description": "Earned badge identifiers" },
+        "habitRevision": { "type": "boolean" },
+        "habitNewspaper": { "type": "boolean" },
+        "habitMock": { "type": "boolean" },
+        "habitAnswerWriting": { "type": "boolean" },
+        "lastActiveDate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": [
+        "userId", "displayName", "targetExam", "targetYear", "dailyHours",
+        "selectedLanguage", "darkMode", "selectedExams", "streakDays", "xp",
+        "dailyStudyMinutes", "dailyTargetMinutes", "badges",
+        "habitRevision", "habitNewspaper", "habitMock", "habitAnswerWriting",
+        "lastActiveDate", "createdAt", "updatedAt"
+      ]
+    },
+    "SyllabusProgress": {
+      "title": "SyllabusProgress",
+      "description": "Per-topic syllabus completion state for selected exams",
+      "type": "object",
+      "properties": {
+        "examId": { "type": "string" },
+        "topicTitle": { "type": "string" },
+        "status": { "type": "string", "enum": ["NOT_STARTED", "IN_PROGRESS", "DONE", "REVISED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["examId", "topicTitle", "status", "createdAt", "updatedAt"]
+    },
+    "FlashcardItem": {
+      "title": "FlashcardItem",
+      "description": "Anki SM-2 spaced repetition flashcard",
+      "type": "object",
+      "properties": {
+        "deckName": { "type": "string" },
+        "front": { "type": "string" },
+        "back": { "type": "string" },
+        "hint": { "type": "string" },
+        "intervalDays": { "type": "integer" },
+        "easeFactor": { "type": "number" },
+        "repetitions": { "type": "integer" },
+        "nextReviewEpochMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "deckName", "front", "back", "hint", "intervalDays",
+        "easeFactor", "repetitions", "nextReviewEpochMs", "createdAt", "updatedAt"
+      ]
+    },
+    "TestAttempt": {
+      "title": "TestAttempt",
+      "description": "Completed quiz or prelims mock attempt with analytics",
+      "type": "object",
+      "properties": {
+        "testId": { "type": "string" },
+        "testTitle": { "type": "string" },
+        "examTag": { "type": "string" },
+        "score": { "type": "number" },
+        "maxScore": { "type": "number" },
+        "correctCount": { "type": "integer" },
+        "wrongCount": { "type": "integer" },
+        "skippedCount": { "type": "integer" },
+        "timeTakenSeconds": { "type": "integer" },
+        "weakTopics": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "testId", "testTitle", "examTag", "score", "maxScore",
+        "correctCount", "wrongCount", "skippedCount", "timeTakenSeconds",
+        "weakTopics", "createdAt", "updatedAt"
+      ]
+    },
+    "StudyBookmark": {
+      "title": "StudyBookmark",
+      "description": "Bookmarked NCERT chapter, note, video, or offline download",
+      "type": "object",
+      "properties": {
+        "itemType": { "type": "string", "enum": ["NCERT", "NOTE", "CA", "VIDEO"] },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "noteText": { "type": "string" },
+        "offlineSaved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["itemType", "title", "subtitle", "noteText", "offlineSaved", "createdAt", "updatedAt"]
+    },
+    "PlannerTask": {
+      "title": "PlannerTask",
+      "description": "Smart study planner task item",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "completed": { "type": "boolean" },
+        "scheduledDate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "durationMinutes", "completed", "scheduledDate", "createdAt", "updatedAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public non-PII War Room leaderboard stats",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "targetExam": { "type": "string" },
+        "xp": { "type": "integer" },
+        "streakDays": { "type": "integer" },
+        "weeklyBattleScore": { "type": "integer" },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "displayName", "targetExam", "xp",
+        "streakDays", "weeklyBattleScore", "isPublic", "createdAt", "updatedAt"
+      ]
+    },
+    "CommunityDoubt": {
+      "title": "CommunityDoubt",
+      "description": "Shared Doubt Community question with AI answer and upvotes",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "examTag": { "type": "string" },
+        "question": { "type": "string" },
+        "aiAnswer": { "type": "string" },
+        "upvotes": { "type": "integer" },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "authorName", "examTag", "question",
+        "aiAnswer", "upvotes", "isPublic", "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user's private study profile and stats"
+    },
+    "/users/{userId}/syllabusProgress/{topicId}": {
+      "schema": { "$ref": "#/entities/SyllabusProgress" },
+      "description": "Topic completion status for user's selected exams"
+    },
+    "/users/{userId}/flashcards/{cardId}": {
+      "schema": { "$ref": "#/entities/FlashcardItem" },
+      "description": "User's spaced-repetition flashcards"
+    },
+    "/users/{userId}/testAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/TestAttempt" },
+      "description": "Completed test and mock attempts"
+    },
+    "/users/{userId}/bookmarks/{bookmarkId}": {
+      "schema": { "$ref": "#/entities/StudyBookmark" },
+      "description": "Bookmarked study materials and offline items"
+    },
+    "/users/{userId}/plannerTasks/{taskId}": {
+      "schema": { "$ref": "#/entities/PlannerTask" },
+      "description": "Smart planner study tasks"
+    },
+    "/leaderboard/{entryId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "War Room public leaderboard entries"
+    },
+    "/doubts/{doubtId}": {
+      "schema": { "$ref": "#/entities/CommunityDoubt" },
+      "description": "Community doubts with AI answers and upvotes"
+    }
+  }
+}
